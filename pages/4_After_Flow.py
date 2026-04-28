@@ -60,7 +60,6 @@ if st.session_state.a1_done:
 
     if st.session_state.mode == "tutorial":
         citation_from_key("zeigarnik")
-        citation_from_key("boundary_theory")
 
     # Inline sentence-completion UX
     col_prefix, col_input = st.columns([5, 7])
@@ -250,15 +249,9 @@ if st.session_state.get("task_complete"):
     st.markdown("<hr class='soft-divider'>", unsafe_allow_html=True)
     st.markdown("### A4 — Recovery")
 
-    if st.session_state.mode == "tutorial":
-        st.markdown(
-            "Recovery is not wasted time — it's when consolidation happens. "
-            "The default mode network integrates the session's output into long-term memory. "
-            "The quality of your recovery determines the quality of your next session."
-        )
     st.markdown(
-        "Take a genuine break: walk, eat, rest. "
-        "Avoid screens and fragmented information. Scrolling doesn't count as rest."
+        "Take a genuine break: walk, eat, rest. Avoid screens and fragmented information. "
+        "Do your task completion reward now!!"
     )
 
     big_reward = st.session_state.s2_big_rewards.strip()

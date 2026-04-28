@@ -33,8 +33,7 @@ st.markdown("### Step 1 — Define Your Task")
 if st.session_state.mode == "tutorial":
     st.markdown(
         "The format matters: **action verb + quantity**. Not \"work on essay\" but "
-        "\"write the first 400 words.\" A bounded task eliminates the need to decide "
-        "what you're doing mid-session — which is where most focus gets lost."
+        "\"write the first 400 words.\" "
     )
     citation_from_key("task_switching")
     st.markdown(f"**Examples for {type_label} tasks:**")
@@ -150,7 +149,7 @@ if st.session_state.d1_step >= 2:
         st.markdown(
             '<div class="status-error">'
             "<strong>This task is too large for one flow session.</strong> "
-            "Break it into subtasks — aim for one bounded output under 90 minutes. "
+            "Break it into subtasks — aim for under 90 minutes. "
             "Go back to Step 1 and redefine."
             "</div>",
             unsafe_allow_html=True,
@@ -267,17 +266,16 @@ if st.session_state.d1_step >= 3 and st.session_state.d1_status == "proceed":
         sticky_text += f"\n[{detail.strip()}]"
     st.session_state.d1_sticky_text = sticky_text.replace("\n", " ")
 
-    st.markdown("**Your sticky note:**")
+    st.markdown("**Write this on a physical sticky note and place it where you can see it:**")
+
+    st.markdown("<hr class='soft-divider'>", unsafe_allow_html=True)
     render_sticky_note(sticky_text.replace("\n", "<br>"))
 
     if st.session_state.mode == "tutorial":
         ref = CONTENT["sticky_examples"].get(task_type, "")
-        if ref:
-            st.caption(f"Reference format: *{ref}*")
+        # if ref:
+        #     st.caption(f"Reference format: *{ref}*")
 
-    st.markdown("**Write this on a physical sticky note and place it where you can see it.**")
-
-    st.markdown("<hr class='soft-divider'>", unsafe_allow_html=True)
 
     # ── One task · One screen · One sound (yellow focus box) ──────────────────
     st.markdown(
@@ -332,8 +330,16 @@ if st.session_state.d1_step >= 3 and st.session_state.d1_status == "proceed":
         st.markdown("### D3 — Feedback Loop")
 
         if st.session_state.mode == "tutorial":
-            st.markdown(CONTENT["d3_tutorial"])
+            st.markdown(CONTENT["d3_intro"])
+            st.markdown("")
+            st.markdown(CONTENT["d3_mechanism_1"])
+            citation_from_key("dopamine_completion")
+            st.markdown("")
+            st.markdown(CONTENT["d3_mechanism_2"])
             citation_from_key("variable_ratio")
+            st.markdown("")
+            st.markdown(CONTENT["d3_mechanism_3"])
+            citation_from_key("identity_habits")
             st.markdown("")
             st.markdown(CONTENT["d3_tutorial_break"])
             citation_from_key("dmn")

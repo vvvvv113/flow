@@ -29,8 +29,7 @@ if st.session_state.mode == "tutorial":
     citation_from_key("attentional_control")
 
 b1_text = st.text_area(
-    "What's on your mind right now? Write down anything competing for your attention — "
-    "tasks, worries, things you mustn't forget. Get them out of your head and onto the page.",
+    "What's on your mind right now? Get them out of your head and onto the page.",
     value=st.session_state.b1_worries,
     placeholder=(
         "e.g. Reply to Anna's email / Buy groceries / Nervous about the presentation tomorrow"
@@ -38,8 +37,6 @@ b1_text = st.text_area(
     height=110,
     key="b1_input",
 )
-st.caption("You don't need to solve these now. Just parking them is enough.")
-
 if st.button("Done — Clear the Deck →", key="b1_continue"):
     st.session_state.b1_worries = b1_text
     st.session_state.b1_done = True
@@ -98,14 +95,17 @@ if st.session_state.get("b1_done"):
 if st.session_state.get("b2_done"):
     st.markdown("### B3 — Quick Body Scan")
 
-    if st.session_state.mode == "tutorial":
-        st.markdown(CONTENT["b3_rationale"])
-        citation_from_key("embodied_cognition")
-
     st.markdown(
         "Take 30 seconds. Scan from head to feet: are you hungry, thirsty, "
         "uncomfortable, tense anywhere?"
+        " Fix anything you can fix right now."
+        " Once you're in flow, stay still. Every unnecessary movement is a small interruption."
     )
+
+    if st.session_state.mode == "tutorial":
+        citation_from_key("embodied_cognition")
+
+
     b3_text = st.text_area(
         "Note anything that needs addressing:",
         value=st.session_state.b3_body,
@@ -113,7 +113,6 @@ if st.session_state.get("b2_done"):
         height=80,
         key="b3_input",
     )
-    st.caption("Address anything you noted before continuing. 60 seconds now saves an hour of distraction.")
 
     if st.button("Body Ready →", key="b3_continue"):
         st.session_state.b3_body = b3_text

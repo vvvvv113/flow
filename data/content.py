@@ -18,7 +18,7 @@ CONTENT = {
         },
         "problem_solving": {
             "label": "Problem-solving",
-            "tagline": "Reach a solution. Rigor over aesthetics.",
+            "tagline": "Reach a solution. You know what final result should like, but you don't know the path to it.",
             "examples": ["Proving theorems", "Fixing unknown bugs", "Mapping risks"],
         },
     },
@@ -86,17 +86,18 @@ CONTENT = {
         "conditioned_cue": {
             "theory": "Conditioned Cue",
             "apa":    "Based on classical conditioning principles (Pavlov, 1927); applied to focus routines in habit formation literature (Wood & Neal, 2007; Clear, 2018).",
-            "plain":  "A repeated pre-task sequence becomes a conditioned stimulus — over time, the ritual itself begins to shift your cognitive state before you've engaged with the task.",
-        },
+            "plain":  "Performed consistently before every session, "
+        "it becomes a conditioned cue. And eventually, the ritual itself begins to "
+        "shift your cognitive state before you've even picked up the task."},
         "attentional_control": {
             "theory": "Attentional Control Theory",
             "apa":    "Eysenck, M. W., Derakshan, N., Santos, R., & Calvo, M. G. (2007). Anxiety and cognitive performance: Attentional control theory. Emotion, 7(2), 336–353.",
-            "plain":  "Anxiety and emotional load consume working memory, directly compressing the attentional capacity available for the task. Writing worries down offloads them from active memory.",
+            "plain":  " Anxiety and emotional load don't just feel distracting — they measurably compress the working memory capacity available for cognitive tasks. The act of writing creates an offload that closes the active mental loop.",
         },
         "embodied_cognition": {
             "theory": "Embodied Cognition",
             "apa":    "Wilson, M. (2002). Six views of embodied cognition. Psychonomic Bulletin & Review, 9(4), 625–636.",
-            "plain":  "Physical discomfort competes for cognitive bandwidth — the body's state shapes what the mind can do. Addressing physical needs before a session removes a hidden drag on performance.",
+            "plain":  "Physical discomfort competes for cognitive bandwidth. It isn't just uncomfortable but generates a continuous low-level signal that competes with the task for processing capacity. Addressing physical needs before a session removes a hidden drag on performance.",
         },
         "task_switching": {
             "theory": "Task-switching Cost",
@@ -131,7 +132,17 @@ CONTENT = {
         "dopamine_anticipation": {
             "theory": "Dopamine Anticipation",
             "apa":    "Schultz, W. (1997). Dopamine neurons and the prediction of reward. Science, 275(5306), 1593–1599.",
-            "plain":  "Stopping while you still have momentum builds anticipation for the next session — your brain associates the work with forward progress, not depletion. This makes starting next time easier.",
+            "plain":  "Dopamine fires not at completion, but at the anticipation of reward. Stopping while momentum is still present preserves a positive association with the task — the brain encodes the work as \"rewarding and unfinished\" rather than \"exhausting and done.\" This anticipatory state lowers the activation threshold for the next session.",
+        },
+        "dopamine_completion": {
+            "theory": "Dopamine & Completion",
+            "apa":    "Schultz, W. (1997). A neural substrate of prediction and reward. Science, 275, 1593–1599.",
+            "plain":  "Physically marking a task complete triggers a small dopamine release that reinforces the completion behavior, making it easier to start the next session.",
+        },
+        "identity_habits": {
+            "theory": "Identity-Based Habits",
+            "apa":    "Clear, J. (2018). Atomic Habits. Avery.",
+            "plain":  "Behavior that reinforces a self-concept is more durable than behavior driven by goals or outcomes. Each session is a vote for the kind of person you're becoming.",
         },
         "csikszentmihalyi_flow": {
             "theory": "Flow Theory",
@@ -141,17 +152,23 @@ CONTENT = {
     },
 
     # ── D3 Feedback Loop ──────────────────────────────────────────────────────
-    "d3_tutorial": """\
-**Three mechanisms that sustain flow across Pomodoros:**
-
-**1. Physical reward signal** — Cross off the sticky note the moment you finish. The physical act of crossing off triggers a small dopamine release, reinforcing the completion behavior. Don't skip it.
-
-**2. Pomodoro micro-rewards** — After each 25-minute block, randomly draw one reward from your small pool. Don't pick — let it be random.
-
-**3. Identity-based affirmation** — "Today I was someone who finished what they started" shifts the locus from *outcome* to *identity*. Identity-level beliefs are more durable motivators than goal-level outcomes. Each session, you're casting a vote for the kind of person you're becoming.
-""",
+    "d3_intro": "Three mechanisms that sustain flow across Pomodoros:",
+    "d3_mechanism_1": (
+        "**1. Physical reward signal**\n\n"
+        "When you finish, cross off the sticky note immediately. Don't skip this — the physical act matters."
+    ),
+    "d3_mechanism_2": (
+        "**2. Pomodoro micro-rewards**\n\n"
+        "After each Pomodoro, randomly draw one reward from your small pool. Don't choose — let it be random."
+    ),
+    "d3_mechanism_3": (
+        "**3. Identity-based affirmation**\n\n"
+        "At the end of the session, complete this sentence: \"Today I was someone who ___.\"\n"
+        "You'll do this in the After Flow step."
+    ),
     "d3_tutorial_break": (
-        "During breaks: no phone, no social media. Step away, stretch, look out the window, drink water."
+        "**During Pomodoro breaks:**\n\n"
+        "No phone, no social media. Step away, stretch, look out the window, drink water."
     ),
     "d3_bullets": [
         "Cross off the sticky note physically the moment you finish.",
@@ -182,9 +199,9 @@ CONTENT = {
 
     # ── Before Flow rationale (Tutorial mode) ────────────────────────────────
     "b1_rationale": (
-        "Unresolved worries and pending tasks don't disappear when you sit down to work — "
-        "they compete for working memory. Writing them down offloads the mental loop, "
-        "giving your attentional system a clean slate."
+"Before you start, write down anything unresolved — tasks, worries, things you're holding in your head. "
+"Then check: is anything more urgent than what you're about to do? If yes, handle it first. "
+"If no, set it aside and move on."
     ),
     "b2_rationale": {
         "quiet":         "Auditory interruptions are the most reliably flow-breaking stimulus — even anticipated noise degrades performance.",

@@ -26,9 +26,7 @@ st.markdown("### S1 — Your Personal Entry Ritual")
 if st.session_state.mode == "tutorial":
     st.markdown(
         "A ritual is a short, repeatable sequence that signals to your brain: "
-        "*deep work is starting now.* Performed consistently before every session, "
-        "it becomes a conditioned cue — eventually, the ritual itself begins to "
-        "shift your cognitive state before you've even picked up the task."
+        "**deep work is starting now**."
     )
     citation_from_key("conditioned_cue")
 
@@ -75,10 +73,10 @@ if st.session_state.s1_done:
 
     if st.session_state.mode == "tutorial":
         st.markdown(
-            "Rewards don't just feel good — they sustain motivation. A **small reward** "
+            "Rewards don't just make you feel good — they sustain motivation. A **small reward** "
             "after each Pomodoro gives your dopamine system a regular signal that effort "
             "is paying off. A **big reward** at task completion closes the loop. "
-            "Variability in reward timing (random selection) is particularly effective "
+            "random selection of rewards is particularly effective "
             "at sustaining engagement."
         )
 
@@ -103,13 +101,14 @@ if st.session_state.s1_done:
     )
 
     if st.button("Save Rewards →", key="s2_continue"):
-        if s2_small.strip():
-            st.session_state.s2_small_rewards = s2_small.strip()
-            st.session_state.s2_big_rewards = s2_big.strip()
-            st.session_state.s2_done = True
-            st.rerun()
-        else:
-            st.warning("Add at least one small reward before continuing.")
+        # Use default values if user didn't modify the fields
+        small_rewards = s2_small.strip() if s2_small.strip() else "Drink water\nStretch for 2 minutes\nLook out the window\nStep outside briefly"
+        big_rewards = s2_big.strip() if s2_big.strip() else "Listen to your favourite song\nHave a snack\nWatch one short video"
+        
+        st.session_state.s2_small_rewards = small_rewards
+        st.session_state.s2_big_rewards = big_rewards
+        st.session_state.s2_done = True
+        st.rerun()
 
     if st.session_state.s2_done:
         n_small = len([r for r in st.session_state.s2_small_rewards.splitlines() if r.strip()])
@@ -144,12 +143,12 @@ if st.session_state.s2_done:
     )
 
     if st.button("Save Rhythms →", key="s3_continue"):
-        if s3_text.strip():
-            st.session_state.s3_peak_hours = s3_text.strip()
-            st.session_state.s3_done = True
-            st.rerun()
-        else:
-            st.warning("Add a note about your rhythms before continuing.")
+        # Use default values if user didn't modify the field
+        rhythms = s3_text.strip() if s3_text.strip() else "9–11am: best for writing and creative work.\n2–4pm: okay for reviewing and editing.\nAfter 5pm: avoid generative tasks."
+        
+        st.session_state.s3_peak_hours = rhythms
+        st.session_state.s3_done = True
+        st.rerun()
 
     if st.session_state.s3_done:
         st.success("✓ Work rhythms saved")

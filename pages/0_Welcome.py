@@ -46,7 +46,7 @@ with c1:
     st.markdown("Explains the psychology and science behind each step. Understand _why_ each part matters.")
 with c2:
     st.markdown("**⚡ Practical**")
-    st.markdown("Strips it down to just the steps. Get to the system fast, learn as you build.")
+    st.markdown("Strips it down to just the steps. You can practice after you learned the ideas behind. ")
 
 st.markdown("<hr class='soft-divider'>", unsafe_allow_html=True)
 
@@ -65,7 +65,7 @@ st.markdown(
 
 col1, col2, col3 = st.columns([1, 1, 2])
 with col1:
-    if st.button("Begin → Setup", type="primary", use_container_width=True):
+    if st.button("Begin Setup", type="primary", use_container_width=True):
         st.switch_page("pages/1_Setup.py")
 with col2:
     if st.session_state.setup_complete:
@@ -75,18 +75,17 @@ with col2:
 st.markdown("<hr class='soft-divider'>", unsafe_allow_html=True)
 
 # ── What the three layers do ──────────────────────────────────────────────────
-st.markdown("#### The three layers")
 
 c1, c2, c3 = st.columns(3)
 with c1:
-    st.markdown("**① Setup** *(do once)*")
+    st.markdown("**① Setup** *(one time)*")
     st.markdown(
         "Define your personal ritual, build a reward pool, note your natural "
         "work rhythms, and choose your task type. These are the parameters your "
         "session will run on."
     )
 with c2:
-    st.markdown("**② Session** *(every work block)*")
+    st.markdown("**② Session** *(every time)*")
     st.markdown(
         "Three phases: **Before** prepares your environment and mind. "
         "**During** defines, calibrates, and locks your task. "
